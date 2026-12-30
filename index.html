@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9edf2">
+<title>Project 0512 — A New Year’s Letter</title>
+<style>
+  :root {
+    --ink: #34434d;
+    --muted: #687984;
+    --paper: rgba(255,255,255,.78);
+    --line: rgba(70,91,104,.16);
+    --pink: #f3e4e9;
+    --blue: #e7eef3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    color:var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(145deg, #f5e7ec 0%, #edf0f2 48%, #dfeaf0 100%);
+    overflow-x:hidden;
+  }
+  button, input { font:inherit; }
+  button { cursor:pointer; }
+  .snow {
+    position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5;
+  }
+  .flake {
+    position:absolute; top:-12px; color:rgba(255,255,255,.9);
+    text-shadow:0 0 5px rgba(255,255,255,.55);
+    animation: snowfall linear infinite;
+    user-select:none;
+  }
+  @keyframes snowfall {
+    to { transform:translate3d(var(--drift), 110vh, 0) rotate(250deg); }
+  }
+  .shell {
+    min-height:100svh; display:grid; place-items:center; padding:28px 18px;
+    position:relative; isolation:isolate;
+  }
+  .shell:before {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.65), transparent 58%);
+  }
+  .panel {
+    width:min(100%, 760px); min-height:min(690px, calc(100svh - 56px));
+    border:1px solid rgba(255,255,255,.7); border-radius:26px;
+    background:rgba(255,255,255,.35); backdrop-filter:blur(8px);
+    box-shadow:0 22px 70px rgba(72,91,104,.10);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:clamp(28px, 6vw, 66px); position:relative;
+  }
+  .eyebrow {
+    letter-spacing:.2em; text-transform:uppercase; font-size:.68rem;
+    color:#788995; font-weight:650;
+  }
+  h1,h2,p { margin-top:0; }
+  h1,h2 { font-family: Georgia, "Times New Roman", serif; font-weight:400; }
+  h1 { font-size:clamp(2.5rem, 8vw, 5.2rem); line-height:1.04; letter-spacing:-.045em; margin:22px 0 14px; }
+  h2 { font-size:clamp(2rem, 6vw, 3.35rem); line-height:1.12; margin:14px 0 22px; }
+  .subtitle { color:var(--muted); line-height:1.8; max-width:490px; font-size:1rem; }
+  .tree {
+    width:clamp(104px, 25vw, 160px); height:auto; margin:10px auto 2px;
+    filter:drop-shadow(0 12px 16px rgba(58,77,87,.12));
+  }
+  .tree-wrap { margin:8px 0 0; }
+  .tree-star { fill:#d9b77c; }
+  .tree-green { fill:#718b83; }
+  .tree-dark { fill:#5e796f; }
+  .tree-light { fill:#8ca59b; }
+  .tree-trunk { fill:#9b7c69; }
+  .tree-dot { fill:#f7f2e9; }
+  .password-wrap { width:min(100%, 310px); margin-top:28px; }
+  .password {
+    width:100%; text-align:center; letter-spacing:.48em; padding:15px 16px 15px 24px;
+    border:1px solid rgba(77,99,112,.25); border-radius:12px; background:rgba(255,255,255,.72);
+    color:var(--ink); outline:none; font-size:1.15rem;
+  }
+  .password:focus { border-color:#8299a7; box-shadow:0 0 0 3px rgba(130,153,167,.13); }
+  .btn {
+    border:1px solid rgba(60,80,93,.2); color:#fff; background:#526b79;
+    border-radius:999px; padding:12px 25px; min-width:130px; font-size:.9rem;
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow:0 7px 18px rgba(65,86,99,.14);
+  }
+  .btn:hover { background:#405967; transform:translateY(-1px); }
+  .btn.secondary { background:rgba(255,255,255,.56); color:#526b79; box-shadow:none; }
+  .btn.secondary:hover { background:rgba(255,255,255,.9); }
+  .actions { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:34px; flex-wrap:wrap; }
+  .hint { min-height:22px; color:#8a6874; font-size:.82rem; margin:12px 0 0; }
+  .scene { display:none; animation:fadeUp .85s ease both; width:100%; }
+  .scene.active { display:block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  .copy { max-width:560px; margin:0 auto; color:#536570; line-height:1.95; font-size:clamp(.98rem, 2.4vw, 1.08rem); white-space:pre-line; }
+  .rule { height:1px; width:62px; background:var(--line); margin:26px auto; }
+  .portrait {
+    display:block; width:min(100%, 340px); max-height:390px; object-fit:cover; object-position:center 42%;
+    border-radius:18px; margin:0 auto 28px; box-shadow:0 16px 44px rgba(52,67,77,.14);
+    filter:saturate(.88);
+  }
+  .portrait-note { color:#7b8a93; font-size:.78rem; margin-top:-14px; margin-bottom:22px; }
+  .progress { position:absolute; bottom:22px; left:0; right:0; color:#8b9aa3; font-size:.7rem; letter-spacing:.12em; }
+  .audio-note { color:#7a8992; font-size:.75rem; margin-top:16px; line-height:1.5; }
+  .footer { color:#87959e; font-size:.72rem; margin-top:24px; letter-spacing:.08em; }
+  .error { animation:shake .25s linear 2; }
+  @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  @media (max-width:520px) {
+    .panel { min-height:calc(100svh - 32px); border-radius:20px; padding:34px 23px 62px; }
+    .shell { padding:16px 12px; }
+    .actions { margin-top:27px; }
+    .btn { min-width:118px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *:before, *:after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="shell">
+  <section class="panel" aria-live="polite">
+    <div class="scene active" id="gate">
+      <div class="eyebrow">A little New Year’s note</div>
+      <h1>Before you begin.</h1>
+      <p class="subtitle">A small page, made with care.</p>
+      <div class="password-wrap">
+        <label class="eyebrow" for="passcode">Enter the passcode</label>
+        <input class="password" id="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Four digit passcode">
+        <div class="actions"><button class="btn" id="enter">Enter</button></div>
+        <p class="hint" id="hint" role="status"></p>
+      </div>
+      <div class="footer">0512 · PRIVATE PAGE</div>
+    </div>
+
+    <div class="scene" id="s1">
+      <div class="eyebrow">A new chapter begins</div>
+      <div class="tree-wrap">
+        <svg class="tree" viewBox="0 0 180 220" role="img" aria-label="A simple evergreen Christmas tree">
+          <path class="tree-star" d="M90 7l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/>
+          <path class="tree-light" d="M90 31L52 91h22L42 128h34L31 171h118l-45-43h34l-32-37h22z"/>
+          <path class="tree-green" d="M90 31L60 82h19L49 119h28l-37 43h100l-37-43h28L101 82h19z"/>
+          <path class="tree-dark" d="M90 48L69 91h14l-26 32h23l-30 34h80l-30-34h23l-26-32h14z"/>
+          <circle class="tree-dot" cx="77" cy="103" r="3"/><circle class="tree-dot" cx="105" cy="126" r="3"/>
+          <circle class="tree-dot" cx="68" cy="145" r="3"/><circle class="tree-dot" cx="115" cy="157" r="3"/>
+          <rect class="tree-trunk" x="82" y="165" width="16" height="27" rx="2"/>
+          <path d="M59 195h62" stroke="#9b7c69" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Happy New Year,<br>Chhavi.</h1>
+      <p class="subtitle">May the year ahead be kind to you, and bring you more reasons to smile.</p>
+      <div class="audio-note" id="audioStatus">The music will begin here if the audio file is added.</div>
+      <div class="actions"><button class="btn" data-next>Next →</button></div>
+    </div>
+
+    <div class="scene" id="s2">
+      <div class="eyebrow">01 · A wish for your year</div>
+      <h2>A little wish for you.</h2>
+      <p class="copy">I hope this year brings you the kind of happiness that stays.
+I hope you find peace in the little things, confidence in the things you pursue, and people who make life feel lighter.
+
+May the things you've been working towards come closer, and may life surprise you in all the right ways.</p>
+      <div class="actions"><button class="btn secondary" data-prev>← Back</button><button class="btn" data-next>Next →</button></div>
+    </div>
+
+    <div class="scene" id="s3">
+      <div class="eyebrow">02 · A few words</div>
+      <h2>What I never got to say.</h2>
+      <p class="copy">I know things didn't end the way either of us would have wanted, and I never wanted them to end that way.
+
+I made this because I didn't want the last word between us to be hurt or bitterness. Not to change anything, and not to ask anything from you. I just wanted to leave things on a kinder note.
+
+Whatever it was, it mattered to me. We had our moments, our conversations, our little ways of understanding each other. I don't look back at all of it as something bad, and I don't regret having known you.</p>
+      <div class="actions"><button class="btn secondary" data-prev>← Back</button><button class="btn" data-next>Next →</button></div>
+    </div>
+
+    <div class="scene" id="s4">
+      <div class="eyebrow">03 · What remains</div>
+      <h2>Thank you for the lessons.</h2>
+      <p class="copy">I learned a lot about love, patience, and myself through knowing you. For that, I'll always be grateful.
+
+I hope whatever happened doesn't take away the good parts when you look back. We were a pretty good duo in our own way, and I hope you remember that with a smile.
+
+If I ever said something that hurt you, I am genuinely sorry. I hope you can forgive me for those moments.</p>
+      <div class="actions"><button class="btn secondary" data-prev>← Back</button><button class="btn" data-next>Next →</button></div>
+    </div>
+
+    <div class="scene" id="s5">
+      <div class="eyebrow">04 · Wherever life takes us</div>
+      <h2>Keep becoming.</h2>
+      <p class="copy">I hope you get to do everything you've dreamed of doing. I hope you keep growing, keep choosing what makes you happy, and find beautiful things waiting around the corners you haven't reached yet.
+
+I'll keep moving forward too. There are things I want to achieve, and I'll give them my best.
+
+Take care of yourself, Chhavi. I wish you well, genuinely.</p>
+      <div class="actions"><button class="btn secondary" data-prev>← Back</button><button class="btn" data-next>One last thing →</button></div>
+    </div>
+
+    <div class="scene" id="s6">
+      <div class="eyebrow">With kindness</div>
+      <h1 style="font-size:clamp(2.3rem,7vw,4.2rem)">Until another lifetime.</h1>
+      <p class="copy">Goodbye, Chhavi.</p>
+      <div class="rule"></div>
+      <h2 style="margin-bottom:8px">Happy New Year.</h2>
+      <p class="subtitle">And every other happy thing life has to offer.</p>
+      <div class="actions"><button class="btn secondary" data-prev>← Back</button></div>
+      <div class="footer">0512 · THE END</div>
+    </div>
+
+    <div class="progress" id="progress" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- Add your licensed/local audio file as assets/missing-pieces.mp3 -->
+<audio id="music" preload="none" loop>
+  <source src="assets/missing-pieces.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(() => {
+  const PASSCODE = "0512";
+  const ids = ["gate","s1","s2","s3","s4","s5","s6"];
+  let current = 0;
+  const $ = id => document.getElementById(id);
+  const music = $("music");
+  const progress = $("progress");
+
+  function show(index) {
+    current = Math.max(0, Math.min(ids.length - 1, index));
+    ids.forEach((id, i) => {
+      const el = $(id);
+      el.classList.toggle("active", i === current);
+      el.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    progress.textContent = current === 0 ? "" : `SCENE ${String(current).padStart(2,"0")} / 06`;
+    if (current === 1) startMusic();
+  }
+  function startMusic() {
+    music.volume = 0;
+    music.play().then(() => {
+      $("audioStatus").textContent = "♪ Missing Pieces · Flawed Mangoes";
+      let v = 0;
+      const fade = setInterval(() => {
+        v = Math.min(0.55, v + 0.025);
+        music.volume = v;
+        if (v >= 0.55) clearInterval(fade);
+      }, 140);
+    }).catch(() => {
+      $("audioStatus").textContent = "Add assets/missing-pieces.mp3 to hear the selected song.";
+    });
+  }
+  function enter() {
+    const field = $("passcode");
+    if (field.value === PASSCODE) {
+      $("hint").textContent = "";
+      show(1);
+      startMusic();
+    } else {
+      $("hint").textContent = "That passcode doesn't look right. Try again.";
+      field.classList.remove("error");
+      void field.offsetWidth;
+      field.classList.add("error");
+      field.select();
+    }
+  }
+  $("enter").addEventListener("click", enter);
+  $("passcode").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => show(current + 1)));
+  document.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => show(current - 1)));
+
+  // Small, restrained snowfall. Reduced-motion preferences are respected.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const snow = $("snow");
+    for (let i = 0; i < 34; i++) {
+      const f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = i % 4 === 0 ? "✧" : "•";
+      f.style.left = Math.random() * 100 + "%";
+      f.style.fontSize = (4 + Math.random() * 7) + "px";
+      f.style.opacity = (0.28 + Math.random() * 0.58).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 15) + "s";
+      f.style.animationDelay = (-Math.random() * 20) + "s";
+      f.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+      snow.appendChild(f);
+    }
+  }
+})();
+</script>
+</body>
+</html>
